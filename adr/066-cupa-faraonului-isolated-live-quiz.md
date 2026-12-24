@@ -32,7 +32,8 @@ theme colour. Cost: one Caddy block, mirrored by a few lines in the Vite config 
 
 **§3 — Its own session.** The group code buys an opaque cookie, hashed at rest and scoped to the
 quiz's API path. It opens no Braindan endpoint. The host seat also needs a separate host code; picking
-the host's name grants nothing. Only *failed* codes are throttled, because the whole table shares one
+the host's name grants nothing. Logging out ends the session and frees the seat in any phase; answers
+belong to the seat, so they stay. Only *failed* codes are throttled, because the whole table shares one
 hotel address. Writes require a matching `Origin`.
 
 **§4 — Postgres is the arbiter.** Every mutation takes the game's row lock, then settles whatever
