@@ -298,6 +298,12 @@ is **no longer a standalone screen at M8** — these parameterized ops are rehom
 controls, into **Activity › Ops** (screen 3), alongside `reprocess`, `entities/merge`, and
 `vocab/consolidate` ([ADR-053](adr/053-m8-ops-console-observability-build-decisions.md) §8).
 
+## Cupa Faraonului (not a PWA screen)
+
+`/cupa-faraonului` is a second, separately built HTML entry with its own visual identity
+([ADR-066](adr/066-cupa-faraonului-isolated-live-quiz.md)). It shares no theme, client or state with
+the app described here.
+
 ## Auth UX
 Password screen (single field, biometric-friendly via password manager autofill) →
 long-lived session cookie; re-auth only on expiry/revocation. Rate-limit feedback on
