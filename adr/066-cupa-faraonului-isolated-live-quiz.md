@@ -5,12 +5,13 @@ process), [ADR-006](006-monorepo-with-strict-server-web-decoupling.md) (server/w
 [ADR-007](007-auth-password-session-cloudflare.md) (owner auth),
 [ADR-011](011-alembic-migrations-plain-sql-no-orm.md) (plain-SQL migrations),
 [ADR-013](013-web-stays-on-vps-single-origin.md) (single origin),
-[ADR-065](065-supabase-data-api-off-deny-all-rls.md) (deny-all RLS) · **Landed as** migration `024`
+[ADR-065](065-supabase-data-api-off-deny-all-rls.md) (deny-all RLS) · **Landed as** migrations `024`,
+`025`
 
 ## Context
 
-A small group plays one round of a private tournament on their phones: 20 numeric estimates, 30
-seconds each, everyone seeing the same thing at the same moment, on hotel Wi-Fi. The address
+A small group plays one round of a private tournament on their phones: 20 to 30 numeric estimates,
+30 seconds each, everyone seeing the same thing at the same moment, on hotel Wi-Fi. The address
 `https://braindan.cc/cupa-faraonului` is already printed as a QR code, so it is fixed. The guests must
 never touch Braindan, whose origin they share. Both repos are public and the organizer plays too, so
 neither the names nor the questions may appear in them. This is a side feature, not a step of the
@@ -44,9 +45,15 @@ presence move a separate sequence number, so they cannot void a confirmation.
 phone then fetches its own snapshot. The snapshot is the single place that decides what a phase may
 reveal. Polling every 1.5 s covers lost events, and a timer at each phase boundary lines the phones up.
 
-**§6 — Private content stays private.** Names and codes are deployment secrets. The question pack is
+**§6 — Private content stays private.** Names and codes are deployment secrets. Question sets are
 piped into a CLI on the server, versioned and immutable, and pinned when a game starts. Validation
-errors and CLI output never include content. The repo has only a synthetic demo pack.
+errors and CLI output never include content. The repo has only synthetic demo sets.
+
+**§7 — Sets are data, and the host can start over.** A set defines its own length, rounds, titles and
+hints. Several can be loaded under unique names; only the host sees them, and starting a game names
+one explicitly, with no default when there is a choice. A reset abandons a started game in any phase
+and opens a new lobby with the same seats. It names only the game, not what the screen showed, because
+a question closing behind the dialog must not void it. The abandoned game stays stored.
 
 ## Consequences
 
