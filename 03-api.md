@@ -217,6 +217,12 @@ Kind-generic: `entity-ambiguity` + `vocab-proposal` (M3), `stance-candidate` (M6
 | `POST /admin/mcp/revoke-all` | **(M5 task 3, [ADR-046](adr/046-m5-mcp-server-oauth-connectors.md) §2)** the **"revoke all MCP access"** switch — flags every live MCP access + refresh token in one UPDATE → `{ revoked }`. Instant + total (single-user; per-connector management → M8). Session-gated (the OAuth flow itself is the public surface; revocation is the private control). A connector must re-run the OAuth flow after this |
 | `GET /health` | no auth: `{ status, db, store, git_remote, backups }`, `503` when degraded ([ADR-014](adr/014-vault-history-durability.md) §6) |
 
+## Cupa Faraonului ([ADR-066](adr/066-cupa-faraonului-isolated-live-quiz.md))
+
+`/api/v1/cupa-faraonului/*` belongs to an isolated side feature with its own session and error shape
+(`{detail, code}`). It is not part of this contract and the PWA never calls it. Its wire types are in
+`server/app/cupa/models.py`.
+
 ## MCP server (M5, [ADR-028](adr/028-one-service-layer-mcp-peer-surface.md) + [ADR-046](adr/046-m5-mcp-server-oauth-connectors.md))
 
 Remote MCP server (`mcp` SDK, **Streamable HTTP**) at **`https://braindan.cc/mcp`**, mounted on

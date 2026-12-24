@@ -187,6 +187,11 @@ the graph-store git **deploy key** (`GITHUB_DEPLOY_KEY`, a file) is generated on
 private half never leaves the box. The monthly CI restore drill (fast-follow) reuses the
 GitHub `R2_*` + `OPENAI_API_KEY` secrets.
 
+**Cupa Faraonului** ([ADR-066](adr/066-cupa-faraonului-isolated-live-quiz.md)): optional `production`
+secrets `CUPA_ENABLED`, `CUPA_ROSTER`, `CUPA_HOST_NAME`, `CUPA_GROUP_CODE`, `CUPA_HOST_CODE`. Unset
+means off. Caddy maps `/cupa-faraonului` to its own page before the PWA fallback. Runbook:
+`server/app/cupa/README.md` in the code repo.
+
 ## Observability
 
 - Structured logs (JSON) from the api container → `docker logs` / journald.
